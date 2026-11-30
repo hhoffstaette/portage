@@ -15,7 +15,7 @@ DESCRIPTION="Cross-platform network monitoring terminal UI tool built with Rust"
 HOMEPAGE="https://github.com/domcyrus/rustnet"
 SRC_URI="
 	https://github.com/domcyrus/rustnet/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	https://www.applied-asynchrony.com/distfiles/${P}-crates.tar.xz
+	https://www.applied-asynchrony.com/distfiles/${PN}-monitor-${PV}-crates.tar.xz
 "
 
 LICENSE="Apache-2.0"
