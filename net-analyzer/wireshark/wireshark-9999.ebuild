@@ -29,9 +29,9 @@ fi
 
 LICENSE="GPL-2"
 SLOT="0/${PV}"
-IUSE="androiddump bcg729 brotli +capinfos +captype ciscodump +dftest doc dpauxmon"
-IUSE+=" +dumpcap +editcap +gui http2 http3 ilbc kerberos lua lz4 maxminddb"
-IUSE+=" +mergecap +minizip +netlink opus pkcs11 +plugins +pcap +randpkt"
+IUSE="amr androiddump bcg729 brotli +capinfos +captype ciscodump +cpuinfo +dftest"
+IUSE+=" doc dpauxmon +dumpcap +editcap +gui http2 http3 ilbc kerberos lua lz4"
+IUSE+=" maxminddb +mergecap +minizip +netlink opus pkcs11 +plugins +pcap +randpkt"
 IUSE+=" +randpktdump +reordercap sbc selinux +sharkd smi snappy spandsp sshdump ssl"
 IUSE+=" sdjournal test +text2pcap +tshark +udpdump wifi xxhash zlib +zstd"
 
@@ -44,16 +44,17 @@ RESTRICT="!test? ( test )"
 # bug #753062 for speexdsp
 RDEPEND="
 	acct-group/pcap
-	dev-libs/cpuinfo
 	>=dev-libs/glib-2.50.0:2
 	dev-libs/libpcre2:=
 	dev-libs/libxml2:=
 	>=net-dns/c-ares-1.13.0:=
 	>=dev-libs/libgcrypt-1.8.0:=
 	media-libs/speexdsp
+	amr? ( media-libs/opencore-amr )
 	bcg729? ( media-libs/bcg729 )
 	brotli? ( app-arch/brotli:= )
 	ciscodump? ( >=net-libs/libssh-0.6:= )
+	cpuinfo? ( dev-libs/cpuinfo )
 	filecaps? ( sys-libs/libcap )
 	http2? ( >=net-libs/nghttp2-1.11.0:= )
 	http3? ( net-libs/nghttp3 )
@@ -205,9 +206,12 @@ src_configure() {
 		-DBUILD_wireshark=$(usex gui)
 
 		-DENABLE_WERROR=OFF
+		-DENABLE_AMRNB=$(usex amr)
+		-DENABLE_AMRWB=$(usex amr)
 		-DENABLE_BCG729=$(usex bcg729)
 		-DENABLE_BROTLI=$(usex brotli)
 		-DENABLE_CAP=$(usex filecaps caps)
+		-DENABLE_CPUINFO=$(usex cpuinfo)
 		-DENABLE_GNUTLS=$(usex ssl)
 		-DENABLE_PKCS11=$(usex pkcs11)
 		-DENABLE_ILBC=$(usex ilbc)
@@ -224,6 +228,7 @@ src_configure() {
 		-DENABLE_PLUGINS=$(usex plugins)
 		-DENABLE_PLUGIN_IFDEMO=OFF
 		-DENABLE_SBC=$(usex sbc)
+		-DENABLE_SINSP=OFF
 		-DENABLE_SMI=$(usex smi)
 		-DENABLE_SNAPPY=$(usex snappy)
 		-DENABLE_SPANDSP=$(usex spandsp)
