@@ -26,7 +26,10 @@ DEPEND="
 	>=xfce-base/libxfce4util-4.17.2:=
 	>=xfce-base/libxfce4ui-4.18.2:=
 	>=xfce-base/xfconf-4.12:=
-	policykit? ( >=sys-auth/polkit-0.102 )
+	policykit? (
+		>=sys-auth/polkit-0.102
+		xfce-base/xfce4-polkit
+	)
 "
 RDEPEND="
 	${DEPEND}
