@@ -28,7 +28,7 @@ IUSE="cjk pcre png readline static-libs zlib"
 RDEPEND="
 	sys-libs/ncurses:=
 	cjk? ( >=dev-libs/oniguruma-5.9.5:=[${MULTILIB_USEDEP}] )
-	pcre? ( >=dev-libs/libpcre2-10.49[${MULTILIB_USEDEP}] )
+	pcre? ( >=dev-libs/libpcre2-10.50[${MULTILIB_USEDEP}] )
 	png? ( >=media-libs/libpng-1.6.10:=[${MULTILIB_USEDEP}] )
 	readline? ( >=sys-libs/readline-6.2_p5-r1:=[${MULTILIB_USEDEP}] )
 	zlib? ( >=virtual/zlib-1.2.8-r1:=[${MULTILIB_USEDEP}] )
