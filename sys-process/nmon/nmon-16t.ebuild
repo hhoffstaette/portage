@@ -7,7 +7,7 @@ inherit edo flag-o-matic toolchain-funcs
 
 DESCRIPTION="Nigel's performance MONitor for CPU, memory, network, disks, etc"
 HOMEPAGE="http://nmon.sourceforge.net/"
-SRC_URI="https://downloads.sourceforge.net/${PN}/nmon${PV}_code_binaries.tar.gz"
+SRC_URI="https://downloads.sourceforge.net/nmon/nmon${PV}_code_binaries.tar.gz"
 S="${WORKDIR}"
 
 LICENSE="GPL-3"
@@ -49,7 +49,7 @@ src_configure() {
 }
 
 src_compile() {
-	edo $(tc-getCC) ${CFLAGS} ${PN}.c -o ${PN} ${LIBS} ${LDFLAGS}
+	edo $(tc-getCC) ${CFLAGS} ${PN}.c -o ${PN} ${LDFLAGS} ${LIBS}
 }
 
 src_install() {
