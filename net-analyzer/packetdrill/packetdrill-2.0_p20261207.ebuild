@@ -9,7 +9,7 @@ DESCRIPTION="Tool for quick, precise testing of entire TCP/UDP/IPv4/IPv6 network
 HOMEPAGE="https://github.com/google/packetdrill"
 
 # no up-to-date releases or tags
-COMMIT="2a8b4d80459e157d5bb7a99fe620c83e5ce036bb"
+COMMIT="953fe85185896634a07fbe84cadc9a185a2bafd7"
 SRC_URI="https://github.com/google/packetdrill/archive/${COMMIT}.tar.gz -> packetdrill-${PV}.tar.gz"
 S="${WORKDIR}/${PN}-${COMMIT}/gtests/net/packetdrill"
 
