@@ -20,11 +20,11 @@ SLOT="3.9"
 KEYWORDS="~amd64"
 
 DEPEND="
-	>=virtual/jdk-1.8:*
+	>=virtual/jdk-17:*
 	app-eselect/eselect-java"
 
 RDEPEND="
-	>=virtual/jre-1.8:*"
+	>=virtual/jre-17:*"
 
 MAVEN="${PN}-${SLOT}"
 MAVEN_SHARE="/usr/share/${MAVEN}"
