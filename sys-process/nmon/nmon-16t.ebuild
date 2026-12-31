@@ -22,11 +22,11 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-16n-musl.patch
 )
 
-src_unpack() {
-	default
-
+src_prepare() {
 	# copy source to canonical name so that patches apply
 	cp -a ${PN}${PV}.c ${PN}.c || die
+
+	default
 }
 
 src_configure() {
@@ -41,6 +41,7 @@ src_configure() {
 		$(usex amd64 -DX86 '')
 		$(usex x86 -DX86 '')
 		$(usex arm -DARM '')
+		$(usex arm64 -DARM '')
 		$(usex ppc64 -DPOWER '')
 	)
 
