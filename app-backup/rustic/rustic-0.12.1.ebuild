@@ -39,10 +39,10 @@ src_prepare() {
 	# reduce threading: 20 concurrent readers for restore is way too high
 	# use sed because patches break with every release
 	pushd "${CORE_DIR}" >/dev/null || die
-		sed -i "s/check_cache_files(20/check_cache_files(2/g" commands/check.rs || die
-		sed -i "s/check_cache_files(5/check_cache_files(2/g" commands/check.rs || die
+		sed -i "s/check_cache_files(20/check_cache_files(1/g" commands/check.rs || die
+		sed -i "s/check_cache_files(5/check_cache_files(1/g" commands/check.rs || die
 		sed -i "s/MAX_READER_THREADS_NUM: usize = 20/MAX_READER_THREADS_NUM: usize = 1/g" commands/restore.rs || die
-		sed -i "s/MAX_READER_THREADS_NUM: usize = 20/MAX_READER_THREADS_NUM: usize = 2/g" repository/warm_up.rs || die
+		sed -i "s/MAX_READER_THREADS_NUM: usize = 20/MAX_READER_THREADS_NUM: usize = 1/g" repository/warm_up.rs || die
 	popd >/dev/null
 }
 
